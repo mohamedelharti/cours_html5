@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction au HTML - Créer le Web</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Fira+Code:wght@400;500&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e293b',
+                        secondary: '#ea580c',
+                        accent: '#f97316',
+                        dark: '#0f172a',
+                        light: '#f8fafc',
+                        tp: '#10b981'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+   <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Chosen Palette: Warm Neutrals with HTML5 Orange Accents -->
+    <!-- Application Structure Plan: Single-page interactive presentation (SPA) designed to sequentially teach HTML. Features a global sidebar for non-linear exploration, progress tracking, and interactive code visualizations. Chosen over a traditional dashboard to provide a guided, pedagogical learning experience suitable for beginners. -->
+    <!-- Visualization & Content Choices: Uses structured Tailwind CSS grids for layout comparisons, FontAwesome for iconography, and Chart.js for browser market share context. Code snippets are presented in styled pre/code blocks. Interactions include slide navigation and menu toggling. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <div class="presentation-wrapper">
+        <div class="sidebar" id="sidebar">
+            <div class="px-5 pb-3 border-b border-slate-700 text-white font-semibold text-base">Sommaire du Cours</div>
+            <ul class="slide-list flex-grow overflow-y-auto" id="slideList"></ul>
+        </div>
+
+        <div class="slides-container">
+
+            <div class="slide theme-dark active" id="slide_1">
+                <div class="h-full flex flex-col justify-center items-start pos_slide">
+                    <div
+                        class="bg-orange-500/20 text-orange-400 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider mb-4">
+                        Plan du Cours</div>
+                    <h1 class="text-5xl font-heading font-bold text-white leading-tight">Introduction au <span
+                            class="text-orange-500">HTML</span></h1>
+                    <p class="text-slate-400 text-xl mt-3">Créer et structurer le Web de zéro</p>
+                    <div class="mt-10 border-t border-white/10 w-full pt-5 text-slate-500 text-sm">
+                        <i class="fa-brands fa-html5 text-orange-500 text-xl mr-2 align-middle"></i> HTML5 |
+                        Théorie, Code & Travaux Pratiques
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_2">
+                <h2 class="slide-title">Agenda du Cours (1/2)</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="font-bold text-lg text-primary mb-3">Module 1 : Introduction</h3>
+                            <ul class="custom-list">
+                                <li>Qu'est-ce que le Web ?</li>
+                                <li>Qu'est-ce que le HTML ?</li>
+                                <li>Navigateurs et marché</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-primary mb-3">Module 2 : Mise en place</h3>
+                            <ul class="custom-list">
+                                <li>Éditeurs de texte</li>
+                                <li>Anatomie d'une balise</li>
+                                <li>Structure de base</li>
+                                <li><strong>TP 1 : Hello World</strong></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-primary mb-3">Module 3 : Le Texte</h3>
+                            <ul class="custom-list">
+                                <li>Titres et Paragraphes</li>
+                                <li>Mise en forme basique</li>
+                                <li>Les listes</li>
+                                <li><strong>TP 2 : Article de Blog</strong></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-primary mb-3">Module 4 : Liens & Médias</h3>
+                            <ul class="custom-list">
+                                <li>Créer des hyperliens</li>
+                                <li>Intégrer des images</li>
+                                <li>Chemins relatifs/absolus</li>
+                                <li><strong>TP 3 : Galerie Web</strong></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_3">
+                <h2 class="slide-title">Agenda du Cours (2/2)</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="font-bold text-lg text-primary mb-3">Module 5 : Mise en page</h3>
+                            <ul class="custom-list">
+                                <li>Divisions et Spans</li>
+                                <li>Sémantique HTML5</li>
+                                <li><strong>TP 4 : Structure complète</strong></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-primary mb-3">Module 6 : Formulaires</h3>
+                            <ul class="custom-list">
+                                <li>Les Tableaux</li>
+                                <li>Champs de saisie</li>
+                                <li><strong>TP 5 : Formulaire Contact</strong></li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-primary mb-3">Module 7 : Vers le CSS</h3>
+                            <ul class="custom-list">
+                                <li>Pourquoi le CSS ?</li>
+                                <li>Lier une feuille de style</li>
+                                <li>Classes et Identifiants</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-primary mb-3">Module 8 : Conclusion</h3>
+                            <ul class="custom-list">
+                                <li>Validation W3C</li>
+                                <li>Accessibilité</li>
+                                <li>Ressources utiles</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide theme-dark" id="slide_4">
+                <div class="h-full flex flex-col justify-center items-center text-center pos_slide">
+                    <div
+                        class="bg-orange-500/20 text-orange-400 px-4 py-2 rounded-full text-xs font-bold uppercase mb-4">
+                        Module 1</div>
+                    <h1 class="text-4xl font-heading font-bold text-white uppercase">Introduction au Web</h1>
+                    <div class="w-20 h-1 bg-orange-500 my-6 mx-auto"></div>
+                    <p class="text-slate-400 max-w-2xl text-lg">Comprendre les fondations d'Internet, le rôle des
+                        navigateurs et la définition du HTML.</p>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_5">
+                <h2 class="slide-title">Qu'est-ce que le Web ?</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4">Le Web fonctionne sur un modèle <strong>Client-Serveur</strong>.</p>
+                            <ul class="custom-list">
+                                <li><strong>Le Serveur :</strong> Un ordinateur puissant connecté en permanence qui
+                                    stocke les fichiers de votre site.</li>
+                                <li><strong>Le Client :</strong> L'appareil de l'utilisateur (ordinateur, mobile) et son
+                                    Navigateur Web.</li>
+                            </ul>
+                        </div>
+                        <div
+                            class="bg-white p-6 rounded-xl shadow border-t-4 border-secondary flex flex-col items-center justify-center text-center">
+                            <div class="text-4xl text-slate-700 mb-4">
+                                <i class="fa-solid fa-laptop"></i>
+                                <i class="fa-solid fa-arrow-right-arrow-left text-orange-500 mx-4 text-2xl"></i>
+                                <i class="fa-solid fa-server"></i>
+                            </div>
+                            <h3 class="font-bold text-primary">Requête HTTP</h3>
+                            <p class="text-sm text-slate-500 mt-2">Le client demande une page, le serveur renvoie le
+                                code HTML.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_6">
+                <h2 class="slide-title">Qu'est-ce que le HTML ?</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow border-t-4 border-secondary">
+                            <i class="fa-brands fa-html5 text-4xl text-orange-500 mb-3"></i>
+                            <h3 class="font-bold text-lg text-primary mb-2">H. T. M. L.</h3>
+                            <p class="text-sm text-slate-600"><strong>H</strong>yper<strong>T</strong>ext
+                                <strong>M</strong>arkup <strong>L</strong>anguage.
+                            </p>
+                            <p class="text-sm text-slate-600 mt-2">C'est un langage de balisage, pas un langage de
+                                programmation.</p>
+                        </div>
+                        <div>
+                            <p class="mb-4">Le HTML donne la <strong>structure</strong> et le <strong>sens</strong> au
+                                contenu de votre page web.</p>
+                            <ul class="custom-list">
+                                <li>Il dit au navigateur : "Ceci est un titre", "Ceci est une image", "Ceci est un
+                                    lien".</li>
+                                <li>Sans HTML, le web ne serait qu'un bloc de texte illisible.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_7">
+                <h2 class="slide-title">Le rôle des Navigateurs</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4">Les navigateurs (Chrome, Safari, Firefox, Edge) ont pour mission de lire le
+                                code HTML et de le transformer en interface visuelle.</p>
+                            <p class="text-sm text-slate-500 italic mt-4">Voici la répartition mondiale estimée des
+                                navigateurs lisant du HTML aujourd'hui.</p>
+                        </div>
+                        <div
+                            class="bg-white p-4 rounded-xl shadow border-t-4 border-secondary flex flex-col items-center">
+                            <div class="relative w-full max-w-[250px] mx-auto h-[250px] max-h-[250px]">
+                                <canvas id="browserChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide theme-dark" id="slide_8">
+                <div class="h-full flex flex-col justify-center items-center text-center">
+                    <div
+                        class="bg-orange-500/20 text-orange-400 px-4 py-2 rounded-full text-xs font-bold uppercase mb-4">
+                        Module 2</div>
+                    <h1 class="text-4xl font-heading font-bold text-white uppercase">Mise en place & Outils</h1>
+                    <div class="w-20 h-1 bg-orange-500 my-6 mx-auto"></div>
+                    <p class="text-slate-400 max-w-2xl text-lg">Préparez votre environnement de développement et créez
+                        votre tout premier fichier web.</p>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_9">
+                <h2 class="slide-title">Les Outils du Développeur</h2>
+                <div class="content-area">
+                    <p class="mb-6">Pour écrire du HTML, vous n'avez besoin d'aucun logiciel payant complexe. Deux
+                        outils suffisent :</p>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow border-t-4 border-secondary">
+                            <i class="fa-solid fa-code text-3xl text-orange-500 mb-3"></i>
+                            <h3 class="font-bold text-lg text-primary mb-2">L'Éditeur de Code</h3>
+                            <p class="text-sm text-slate-600">Recommandation : <strong>Visual Studio Code (VS
+                                    Code)</strong>. Il colorise la syntaxe et aide à fermer les balises automatiquement.
+                            </p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow border-t-4 border-secondary">
+                            <i class="fa-brands fa-chrome text-3xl text-blue-500 mb-3"></i>
+                            <h3 class="font-bold text-lg text-primary mb-2">Le Navigateur</h3>
+                            <p class="text-sm text-slate-600">Pour visualiser le résultat de votre code en direct.
+                                Chrome ou Firefox disposent d'excellents "Outils de développement".</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_10">
+                <h2 class="slide-title">Anatomie d'une Balise HTML</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-1 gap-6">
+                        <p>Le HTML est constitué d'éléments encadrés par des <strong>balises</strong> (tags).</p>
+                        <div class="code-block text-center text-lg py-8">
+                            &lt;<span class="tag">nom_balise</span> <span class="attr">attribut</span>=<span
+                                class="val">"valeur"</span>&gt;<span class="txt"> Contenu affiché </span>&lt;/<span
+                                class="tag">nom_balise</span>&gt;
+                        </div>
+                        <ul class="custom-list mt-4">
+                            <li><strong>Balise ouvrante :</strong> Commence l'élément.</li>
+                            <li><strong>Attributs :</strong> Informations supplémentaires invisibles (options).</li>
+                            <li><strong>Balise fermante :</strong> Identique à l'ouvrante mais avec un slash
+                                <code>/</code>.
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_11">
+                <h2 class="slide-title">Le Squelette d'une Page</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4">Tout fichier <code>.html</code> valide doit posséder cette structure de base
+                                indispensable :</p>
+                            <ul class="custom-list text-sm">
+                                <li><code>&lt;!DOCTYPE html&gt;</code> : Indique que c'est du HTML5.</li>
+                                <li><code>&lt;html&gt;</code> : L'élément racine absolu.</li>
+                                <li><code>&lt;head&gt;</code> : Les métadonnées invisibles (titre de l'onglet,
+                                    encodage).</li>
+                                <li><code>&lt;body&gt;</code> : Le contenu visible de la page.</li>
+                            </ul>
+                        </div>
+                        <div class="code-block text-xs">
+                            &lt;<span class="tag">!DOCTYPE</span> <span class="attr">html</span>&gt;<br>
+                            &lt;<span class="tag">html</span> <span class="attr">lang</span>=<span
+                                class="val">"fr"</span>&gt;<br>
+                            &nbsp;&nbsp;&lt;<span class="tag">head</span>&gt;<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">meta</span> <span
+                                class="attr">charset</span>=<span class="val">"UTF-8"</span>&gt;<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">title</span>&gt;<span class="txt">Ma
+                                Page</span>&lt;/<span class="tag">title</span>&gt;<br>
+                            &nbsp;&nbsp;&lt;/<span class="tag">head</span>&gt;<br>
+                            &nbsp;&nbsp;&lt;<span class="tag">body</span>&gt;<br>
+                            <br>
+                            &nbsp;&nbsp;&lt;/<span class="tag">body</span>&gt;<br>
+                            &lt;/<span class="tag">html</span>&gt;
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide theme-tp" id="slide_12">
+                <h2 class="slide-title">TP 1 : Hello World</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <div
+                                class="bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full text-xs font-bold inline-block mb-4">
+                                Travaux Pratiques</div>
+                            <p class="font-bold mb-3">Objectif : Créer votre première page.</p>
+                            <ul class="custom-list text-sm">
+                                <li>Ouvrez VS Code.</li>
+                                <li>Créez un fichier nommé <code>index.html</code>.</li>
+                                <li>Saisissez le squelette de base.</li>
+                                <li>Dans le <code>body</code>, écrivez "Bonjour le monde !".</li>
+                                <li>Ouvrez le fichier avec Chrome.</li>
+                            </ul>
+                        </div>
+                        <div class="code-block text-xs">
+                            &lt;<span class="tag">!DOCTYPE</span> <span class="attr">html</span>&gt;<br>
+                            &lt;<span class="tag">html</span>&gt;<br>
+                            &lt;<span class="tag">head</span>&gt;<br>
+                            &nbsp;&nbsp;&lt;<span class="tag">title</span>&gt;<span class="txt">Mon Premier
+                                TP</span>&lt;/<span class="tag">title</span>&gt;<br>
+                            &lt;/<span class="tag">head</span>&gt;<br>
+                            &lt;<span class="tag">body</span>&gt;<br>
+                            &nbsp;&nbsp;<span class="txt">Bonjour le monde !</span><br>
+                            &lt;/<span class="tag">body</span>&gt;<br>
+                            &lt;/<span class="tag">html</span>&gt;
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide theme-dark" id="slide_13">
+                <div class="h-full flex flex-col justify-center items-center text-center">
+                    <div
+                        class="bg-orange-500/20 text-orange-400 px-4 py-2 rounded-full text-xs font-bold uppercase mb-4">
+                        Module 3</div>
+                    <h1 class="text-4xl font-heading font-bold text-white uppercase">Les Fondamentaux du Texte</h1>
+                    <div class="w-20 h-1 bg-orange-500 my-6 mx-auto"></div>
+                    <p class="text-slate-400 max-w-2xl text-lg">Apprenez à hiérarchiser l'information textuelle avec des
+                        titres, des paragraphes et des listes.</p>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_14">
+                <h2 class="slide-title">Les Titres (Headings)</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4">Le HTML propose 6 niveaux de titres, de <code>&lt;h1&gt;</code> (le plus
+                                important) à <code>&lt;h6&gt;</code> (le moins important).</p>
+                            <p class="text-sm font-bold text-red-600 mb-2">Règle SEO :</p>
+                            <p class="text-sm text-slate-600">Il ne doit y avoir qu'un seul <code>&lt;h1&gt;</code> par
+                                page. Il représente le sujet principal de la page.</p>
+                        </div>
+                        <div class="code-block text-xs">
+                            &lt;<span class="tag">h1</span>&gt;<span class="txt">Titre Principal</span>&lt;/<span
+                                class="tag">h1</span>&gt;<br>
+                            &lt;<span class="tag">h2</span>&gt;<span class="txt">Sous-titre de section</span>&lt;/<span
+                                class="tag">h2</span>&gt;<br>
+                            &lt;<span class="tag">h3</span>&gt;<span class="txt">Titre de sous-section</span>&lt;/<span
+                                class="tag">h3</span>&gt;<br>
+                            &lt;<span class="tag">h4</span>&gt;<span class="txt">Petit titre</span>&lt;/<span
+                                class="tag">h4</span>&gt;
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_15">
+                <h2 class="slide-title">Paragraphes et Sauts de ligne</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4">Pour créer un bloc de texte courant, on utilise la balise de paragraphe
+                                <code>&lt;p&gt;</code>.
+                            </p>
+                            <p class="mb-4">Le navigateur ignore les retours à la ligne faits avec la touche "Entrée".
+                                Pour forcer un passage à la ligne, on utilise la balise auto-fermante
+                                <code>&lt;br&gt;</code>.
+                            </p>
+                        </div>
+                        <div class="code-block text-xs">
+                            &lt;<span class="tag">p</span>&gt;<br>
+                            &nbsp;&nbsp;<span class="txt">Ceci est un premier paragraphe de texte standard.</span><br>
+                            &lt;/<span class="tag">p</span>&gt;<br><br>
+                            &lt;<span class="tag">p</span>&gt;<br>
+                            &nbsp;&nbsp;<span class="txt">Ceci est un texte.</span>&lt;<span
+                                class="tag">br</span>&gt;<br>
+                            &nbsp;&nbsp;<span class="txt">Qui passe à la ligne.</span><br>
+                            &lt;/<span class="tag">p</span>&gt;
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_16">
+                <h2 class="slide-title">Mise en forme sémantique</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow border-t-4 border-secondary">
+                            <h3 class="font-bold text-lg text-primary mb-2">Texte Important</h3>
+                            <p class="text-sm text-slate-600 mb-3">La balise <code>&lt;strong&gt;</code> met le texte en
+                                gras et indique aux moteurs de recherche que ce mot est crucial.</p>
+                            <div class="code-block text-xs">
+                                &lt;<span class="tag">strong</span>&gt;<span class="txt">Attention</span>&lt;/<span
+                                    class="tag">strong</span>&gt;
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow border-t-4 border-secondary">
+                            <h3 class="font-bold text-lg text-primary mb-2">Texte Emphasé</h3>
+                            <p class="text-sm text-slate-600 mb-3">La balise <code>&lt;em&gt;</code> met le texte en
+                                italique pour marquer une emphase sémantique.</p>
+                            <div class="code-block text-xs">
+                                C'est &lt;<span class="tag">em</span>&gt;<span class="txt">très</span>&lt;/<span
+                                    class="tag">em</span>&gt; important.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_17">
+                <h2 class="slide-title">Créer des Listes</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4">Il existe deux types de listes :</p>
+                            <ul class="custom-list text-sm">
+                                <li><code>&lt;ul&gt;</code> : Unordered List (Liste à puces rondes).</li>
+                                <li><code>&lt;ol&gt;</code> : Ordered List (Liste numérotée).</li>
+                            </ul>
+                            <p class="mt-4">À l'intérieur, chaque élément doit être encadré par <code>&lt;li&gt;</code>
+                                (List Item).</p>
+                        </div>
+                        <div class="code-block text-xs">
+                            &lt;<span class="tag">h3</span>&gt;<span class="txt">Mes courses</span>&lt;/<span
+                                class="tag">h3</span>&gt;<br>
+                            &lt;<span class="tag">ul</span>&gt;<br>
+                            &nbsp;&nbsp;&lt;<span class="tag">li</span>&gt;<span class="txt">Pommes</span>&lt;/<span
+                                class="tag">li</span>&gt;<br>
+                            &nbsp;&nbsp;&lt;<span class="tag">li</span>&gt;<span class="txt">Pain</span>&lt;/<span
+                                class="tag">li</span>&gt;<br>
+                            &lt;/<span class="tag">ul</span>&gt;
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide theme-tp" id="slide_18">
+                <h2 class="slide-title">TP 2 : Article de Blog</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <div
+                                class="bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full text-xs font-bold inline-block mb-4">
+                                Travaux Pratiques</div>
+                            <p class="font-bold mb-3">Objectif : Structurer le texte d'un article.</p>
+                            <ul class="custom-list text-sm">
+                                <li>Créez un grand titre h1 "Ma recette de Gâteau".</li>
+                                <li>Ajoutez un paragraphe de présentation.</li>
+                                <li>Créez un titre h2 "Ingrédients".</li>
+                                <li>Ajoutez une liste à puces d'ingrédients.</li>
+                                <li>Créez un titre h2 "Étapes", puis une liste numérotée.</li>
+                                <li>Mettez les temps de cuisson en gras.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white/10 p-6 rounded-xl border border-white/20 flex items-center justify-center">
+                            <i class="fa-solid fa-keyboard text-6xl text-emerald-400 opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide theme-dark" id="slide_19">
+                <div class="h-full flex flex-col justify-center items-center text-center">
+                    <div
+                        class="bg-orange-500/20 text-orange-400 px-4 py-2 rounded-full text-xs font-bold uppercase mb-4">
+                        Module 4</div>
+                    <h1 class="text-4xl font-heading font-bold text-white uppercase">Liens et Médias</h1>
+                    <div class="w-20 h-1 bg-orange-500 my-6 mx-auto"></div>
+                    <p class="text-slate-400 max-w-2xl text-lg">Découvrez comment connecter les pages entre elles et
+                        enrichir votre contenu avec des images.</p>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_20">
+                <h2 class="slide-title">Les Liens Hypertextes</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4">C'est l'essence même du Web ! La balise <code>&lt;a&gt;</code> (Anchor)
+                                permet de créer un lien cliquable.</p>
+                            <p class="mb-4">Elle nécessite l'attribut obligatoire <code>href</code> (Hypertext
+                                Reference) qui indique la destination.</p>
+                            <ul class="custom-list text-sm">
+                                <li>Pour ouvrir dans un nouvel onglet, ajoutez <code>target="_blank"</code>.</li>
+                            </ul>
+                        </div>
+                        <div class="code-block text-xs">
+                            <span class="comment">&lt;!-- Lien vers Google --&gt;</span><br>
+                            &lt;<span class="tag">a</span> <span class="attr">href</span>=<span
+                                class="val">"https://google.com"</span>&gt;<span class="txt">Aller sur
+                                Google</span>&lt;/<span class="tag">a</span>&gt;<br><br>
+                            <span class="comment">&lt;!-- Nouvel onglet --&gt;</span><br>
+                            &lt;<span class="tag">a</span> <span class="attr">href</span>=<span
+                                class="val">"site.com"</span> <span class="attr">target</span>=<span
+                                class="val">"_blank"</span>&gt;<span class="txt">Clic</span>&lt;/<span
+                                class="tag">a</span>&gt;
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_21">
+                <h2 class="slide-title">Insérer des Images</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4">La balise <code>&lt;img&gt;</code> est auto-fermante (pas de balise de fin).
+                            </p>
+                            <p class="mb-2">Elle requiert deux attributs cruciaux :</p>
+                            <ul class="custom-list text-sm">
+                                <li><code>src</code> : La source (l'adresse) de l'image.</li>
+                                <li><code>alt</code> : Le texte alternatif (lu par les lecteurs d'écran pour malvoyants
+                                    et affiché si l'image casse).</li>
+                            </ul>
+                        </div>
+                        <div class="code-block text-xs">
+                            &lt;<span class="tag">img</span> <br>
+                            &nbsp;&nbsp;<span class="attr">src</span>=<span class="val">"photo-chat.jpg"</span> <br>
+                            &nbsp;&nbsp;<span class="attr">alt</span>=<span class="val">"Un petit chat roux qui
+                                dort"</span><br>
+                            &gt;
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_22">
+                <h2 class="slide-title">Comprendre les Chemins</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow border-t-4 border-secondary">
+                            <h3 class="font-bold text-lg text-primary mb-2">Chemin Absolu</h3>
+                            <p class="text-sm text-slate-600 mb-3">L'adresse web complète menant vers un autre site.</p>
+                            <div class="code-block text-xs">
+                                <span class="attr">src</span>=<span class="val">"https://site.com/img.png"</span>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow border-t-4 border-secondary">
+                            <h3 class="font-bold text-lg text-primary mb-2">Chemin Relatif</h3>
+                            <p class="text-sm text-slate-600 mb-3">Le chemin interne dans vos propres dossiers de
+                                projet.</p>
+                            <div class="code-block text-xs">
+                                <span class="attr">src</span>=<span class="val">"dossier/image.png"</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide theme-tp" id="slide_23">
+                <h2 class="slide-title">TP 3 : Mini Galerie Web</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <div
+                                class="bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full text-xs font-bold inline-block mb-4">
+                                Travaux Pratiques</div>
+                            <p class="font-bold mb-3">Objectif : Lier des pages et afficher des médias.</p>
+                            <ul class="custom-list text-sm">
+                                <li>Créez deux fichiers : <code>index.html</code> et <code>galerie.html</code>.</li>
+                                <li>Sur l'index, créez un lien cliquable menant vers la galerie.</li>
+                                <li>Sur la galerie, cherchez l'URL d'une image sur internet (chemin absolu) et
+                                    affichez-la avec <code>&lt;img&gt;</code>.</li>
+                                <li>N'oubliez pas l'attribut <code>alt</code> !</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white/10 p-6 rounded-xl border border-white/20 flex flex-col justify-center">
+                            <div class="code-block text-xs border-emerald-500/30">
+                                &lt;<span class="tag">a</span> <span class="attr">href</span>=<span
+                                    class="val">"galerie.html"</span>&gt;<span class="txt">Voir les
+                                    photos</span>&lt;/<span class="tag">a</span>&gt;
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide theme-dark" id="slide_24">
+                <div class="h-full flex flex-col justify-center items-center text-center">
+                    <div
+                        class="bg-orange-500/20 text-orange-400 px-4 py-2 rounded-full text-xs font-bold uppercase mb-4">
+                        Module 5</div>
+                    <h1 class="text-4xl font-heading font-bold text-white uppercase">Mise en page & Organisation</h1>
+                    <div class="w-20 h-1 bg-orange-500 my-6 mx-auto"></div>
+                    <p class="text-slate-400 max-w-2xl text-lg">Apprenez à regrouper vos éléments et à utiliser les
+                        balises sémantiques modernes.</p>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_25">
+                <h2 class="slide-title">Les Conteneurs (Div et Span)</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4">Ce sont des balises "boîtes" qui n'ont aucune signification sémantique ni
+                                style visuel par défaut. Elles servent à regrouper des éléments pour appliquer du CSS
+                                plus tard.</p>
+                            <ul class="custom-list text-sm">
+                                <li><code>&lt;div&gt;</code> : Conteneur de type bloc (prend toute la largeur).</li>
+                                <li><code>&lt;span&gt;</code> : Conteneur de type en ligne (prend juste la place du
+                                    texte).</li>
+                            </ul>
+                        </div>
+                        <div class="code-block text-xs">
+                            &lt;<span class="tag">div</span>&gt;<br>
+                            &nbsp;&nbsp;&lt;<span class="tag">h2</span>&gt;<span class="txt">Bloc
+                                Article</span>&lt;/<span class="tag">h2</span>&gt;<br>
+                            &nbsp;&nbsp;&lt;<span class="tag">p</span>&gt;<span class="txt">Le mot </span>&lt;<span
+                                class="tag">span</span>&gt;<span class="txt">important</span>&lt;/<span
+                                class="tag">span</span>&gt;.<br>
+                            &lt;/<span class="tag">div</span>&gt;
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_26">
+                <h2 class="slide-title">La Sémantique HTML5</h2>
+                <div class="content-area">
+                    <p class="mb-4">Depuis HTML5, on remplace les <code>&lt;div&gt;</code> par des balises qui décrivent
+                        leur rôle précis :</p>
+                    <div class="grid grid-cols-4 gap-4 text-center">
+                        <div class="bg-white p-4 rounded shadow border-t-4 border-secondary">
+                            <code class="text-orange-600 font-bold">&lt;header&gt;</code>
+                            <p class="text-xs text-slate-500 mt-2">En-tête de page (Logo, Menu)</p>
+                        </div>
+                        <div class="bg-white p-4 rounded shadow border-t-4 border-secondary">
+                            <code class="text-orange-600 font-bold">&lt;nav&gt;</code>
+                            <p class="text-xs text-slate-500 mt-2">Menu de navigation principal</p>
+                        </div>
+                        <div class="bg-white p-4 rounded shadow border-t-4 border-secondary">
+                            <code class="text-orange-600 font-bold">&lt;main&gt;</code>
+                            <p class="text-xs text-slate-500 mt-2">Contenu principal unique</p>
+                        </div>
+                        <div class="bg-white p-4 rounded shadow border-t-4 border-secondary">
+                            <code class="text-orange-600 font-bold">&lt;footer&gt;</code>
+                            <p class="text-xs text-slate-500 mt-2">Pied de page (Mentions)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_27">
+                <h2 class="slide-title">Pourquoi la sémantique ?</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow flex items-start gap-4">
+                            <i class="fa-solid fa-magnifying-glass text-3xl text-blue-500"></i>
+                            <div>
+                                <h3 class="font-bold text-primary mb-1">Pour le SEO (Google)</h3>
+                                <p class="text-sm text-slate-600">Les moteurs de recherche comprennent mieux la
+                                    structure de votre page et référencent mieux votre contenu principal.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow flex items-start gap-4">
+                            <i class="fa-solid fa-universal-access text-3xl text-emerald-500"></i>
+                            <div>
+                                <h3 class="font-bold text-primary mb-1">Pour l'Accessibilité</h3>
+                                <p class="text-sm text-slate-600">Les lecteurs d'écran pour personnes malvoyantes
+                                    utilisent ces balises pour naviguer rapidement (sauter au menu, lire l'article).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_28">
+                <h2 class="slide-title">Les Commentaires</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4">Les commentaires sont des textes invisibles dans le navigateur, destinés
+                                uniquement aux développeurs qui lisent le code source.</p>
+                            <p>Très utiles pour structurer des longs fichiers ou désactiver temporairement un bloc de
+                                code.</p>
+                        </div>
+                        <div class="code-block text-xs">
+                            <span class="comment">&lt;!-- Début de la navigation principale --&gt;</span><br>
+                            &lt;<span class="tag">nav</span>&gt;<br>
+                            &nbsp;&nbsp;...<br>
+                            &lt;/<span class="tag">nav</span>&gt;<br>
+                            <span class="comment">&lt;!-- Fin de la navigation --&gt;</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide theme-tp" id="slide_29">
+                <h2 class="slide-title">TP 4 : Maquette de page</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <div
+                                class="bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full text-xs font-bold inline-block mb-4">
+                                Travaux Pratiques</div>
+                            <p class="font-bold mb-3">Objectif : Utiliser les balises sémantiques.</p>
+                            <ul class="custom-list text-sm">
+                                <li>Créer un <code>&lt;header&gt;</code> contenant un h1.</li>
+                                <li>Ajouter un <code>&lt;nav&gt;</code> avec 2 liens.</li>
+                                <li>Créer un <code>&lt;main&gt;</code> contenant 2 <code>&lt;section&gt;</code>.</li>
+                                <li>Terminer par un <code>&lt;footer&gt;</code>.</li>
+                            </ul>
+                        </div>
+                        <div
+                            class="bg-white/10 p-6 rounded-xl border border-white/20 text-center flex flex-col justify-center">
+                            <div
+                                class="w-full bg-slate-800 h-8 mb-2 rounded flex items-center justify-center text-[10px]">
+                                HEADER</div>
+                            <div
+                                class="w-full bg-slate-700 h-6 mb-2 rounded flex items-center justify-center text-[10px]">
+                                NAV</div>
+                            <div
+                                class="w-full bg-slate-600 h-20 mb-2 rounded flex items-center justify-center text-[10px]">
+                                MAIN</div>
+                            <div class="w-full bg-slate-800 h-8 rounded flex items-center justify-center text-[10px]">
+                                FOOTER</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide theme-dark" id="slide_30">
+                <div class="h-full flex flex-col justify-center items-center text-center">
+                    <div
+                        class="bg-orange-500/20 text-orange-400 px-4 py-2 rounded-full text-xs font-bold uppercase mb-4">
+                        Module 6</div>
+                    <h1 class="text-4xl font-heading font-bold text-white uppercase">Tableaux et Formulaires</h1>
+                    <div class="w-20 h-1 bg-orange-500 my-6 mx-auto"></div>
+                    <p class="text-slate-400 max-w-2xl text-lg">Structurer des données tabulaires et collecter des
+                        informations auprès des utilisateurs.</p>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_31">
+                <h2 class="slide-title">Créer un Tableau</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4">Les tableaux HTML servent à afficher des données en grille (et NON pour
+                                faire la mise en page d'un site !).</p>
+                            <ul class="custom-list text-sm">
+                                <li><code>&lt;table&gt;</code> : Conteneur global.</li>
+                                <li><code>&lt;tr&gt;</code> : Ligne (Table Row).</li>
+                                <li><code>&lt;th&gt;</code> : Cellule d'en-tête (Table Head).</li>
+                                <li><code>&lt;td&gt;</code> : Cellule de donnée (Table Data).</li>
+                            </ul>
+                        </div>
+                        <div class="code-block text-xs">
+                            &lt;<span class="tag">table</span>&gt;<br>
+                            &nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">th</span>&gt;<span
+                                class="txt">Nom</span>&lt;/<span class="tag">th</span>&gt;<br>
+                            &nbsp;&nbsp;&lt;/<span class="tag">tr</span>&gt;<br>
+                            &nbsp;&nbsp;&lt;<span class="tag">tr</span>&gt;<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">td</span>&gt;<span
+                                class="txt">Alice</span>&lt;/<span class="tag">td</span>&gt;<br>
+                            &nbsp;&nbsp;&lt;/<span class="tag">tr</span>&gt;<br>
+                            &lt;/<span class="tag">table</span>&gt;
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_32">
+                <h2 class="slide-title">Les Formulaires</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4">Le conteneur <code>&lt;form&gt;</code> enveloppe les champs de saisie pour
+                                envoyer des données à un serveur.</p>
+                            <ul class="custom-list text-sm">
+                                <li>L'attribut <code>action</code> indique où envoyer les données.</li>
+                                <li>L'attribut <code>method</code> indique comment envoyer (GET ou POST).</li>
+                            </ul>
+                        </div>
+                        <div class="code-block text-xs">
+                            &lt;<span class="tag">form</span> <span class="attr">action</span>=<span
+                                class="val">"/login"</span> <span class="attr">method</span>=<span
+                                class="val">"POST"</span>&gt;<br>
+                            &nbsp;&nbsp;<span class="comment">&lt;!-- Les champs iront ici --&gt;</span><br>
+                            &lt;/<span class="tag">form</span>&gt;
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_33">
+                <h2 class="slide-title">Les Champs de Saisie</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4">La balise auto-fermante <code>&lt;input&gt;</code> change d'apparence selon
+                                son attribut <code>type</code>.</p>
+                            <div class="bg-slate-100 p-4 rounded text-sm space-y-2">
+                                <div><input type="text" placeholder="type='text'" class="border p-1 rounded w-full">
+                                </div>
+                                <div><input type="password" placeholder="type='password'"
+                                        class="border p-1 rounded w-full"></div>
+                                <div><input type="checkbox"> <span>type='checkbox'</span></div>
+                            </div>
+                        </div>
+                        <div class="code-block text-xs">
+                            &lt;<span class="tag">input</span> <span class="attr">type</span>=<span
+                                class="val">"text"</span> <span class="attr">placeholder</span>=<span
+                                class="val">"Nom"</span>&gt;<br><br>
+                            <span class="comment">&lt;!-- Le bouton de validation --&gt;</span><br>
+                            &lt;<span class="tag">button</span> <span class="attr">type</span>=<span
+                                class="val">"submit"</span>&gt;<span class="txt">Envoyer</span>&lt;/<span
+                                class="tag">button</span>&gt;
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide theme-tp" id="slide_34">
+                <h2 class="slide-title">TP 5 : Formulaire de Contact</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <div
+                                class="bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full text-xs font-bold inline-block mb-4">
+                                Travaux Pratiques</div>
+                            <p class="font-bold mb-3">Objectif : Créer une zone de contact.</p>
+                            <ul class="custom-list text-sm">
+                                <li>Créer un <code>&lt;form&gt;</code>.</li>
+                                <li>Ajouter un champ texte pour le Prénom.</li>
+                                <li>Ajouter un champ email pour le courriel.</li>
+                                <li>Ajouter un bouton submit "Envoyer le message".</li>
+                            </ul>
+                        </div>
+                        <div
+                            class="bg-white/10 p-6 rounded-xl border border-white/20 text-center flex flex-col justify-center gap-3">
+                            <input type="text" disabled placeholder="Votre prénom"
+                                class="bg-white/20 px-3 py-2 rounded text-sm placeholder:text-white/50">
+                            <input type="email" disabled placeholder="Votre email"
+                                class="bg-white/20 px-3 py-2 rounded text-sm placeholder:text-white/50">
+                            <button class="bg-emerald-500 text-white font-bold py-2 rounded text-sm">Envoyer le
+                                message</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide theme-dark" id="slide_35">
+                <div class="h-full flex flex-col justify-center items-center text-center">
+                    <div
+                        class="bg-orange-500/20 text-orange-400 px-4 py-2 rounded-full text-xs font-bold uppercase mb-4">
+                        Module 7</div>
+                    <h1 class="text-4xl font-heading font-bold text-white uppercase">Préparation au CSS</h1>
+                    <div class="w-20 h-1 bg-orange-500 my-6 mx-auto"></div>
+                    <p class="text-slate-400 max-w-2xl text-lg">Le HTML s'occupe de la structure. Le CSS va s'occuper de
+                        la beauté. Comment les lier ?</p>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_36">
+                <h2 class="slide-title">Pourquoi le HTML ne suffit pas ?</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4">Le HTML brut affiché par un navigateur est noir et blanc, avec une police
+                                basique et aucune mise en page complexe.</p>
+                            <p>Pour ajouter des couleurs, des tailles, des bordures et organiser les blocs côte à côte,
+                                nous avons besoin d'un autre langage : le <strong>CSS (Cascading Style Sheets)</strong>.
+                            </p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow border-t-4 border-blue-500 text-center">
+                            <i class="fa-brands fa-css3-alt text-6xl text-blue-500 mb-4"></i>
+                            <h3 class="font-bold text-lg text-primary">CSS3</h3>
+                            <p class="text-sm text-slate-500">Gère l'apparence visuelle.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_37">
+                <h2 class="slide-title">Lier le CSS au HTML</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4">La méthode la plus propre est de créer un fichier séparé (ex:
+                                <code>style.css</code>) et de le lier dans la section <code>&lt;head&gt;</code> de votre
+                                HTML.
+                            </p>
+                            <p>On utilise pour cela la balise auto-fermante <code>&lt;link&gt;</code>.</p>
+                        </div>
+                        <div class="code-block text-xs">
+                            &lt;<span class="tag">head</span>&gt;<br>
+                            &nbsp;&nbsp;&lt;<span class="tag">title</span>&gt;<span class="txt">Mon
+                                Site</span>&lt;/<span class="tag">title</span>&gt;<br>
+                            &nbsp;&nbsp;&lt;<span class="tag">link</span> <span class="attr">rel</span>=<span
+                                class="val">"stylesheet"</span> <span class="attr">href</span>=<span
+                                class="val">"style.css"</span>&gt;<br>
+                            &lt;/<span class="tag">head</span>&gt;
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide" id="slide_38">
+                <h2 class="slide-title">Classes et Identifiants (ID)</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="mb-4">Pour dire au CSS "Change la couleur de ce paragraphe précis, mais pas des
+                                autres", on ajoute des attributs d'identification au HTML.</p>
+                            <ul class="custom-list text-sm">
+                                <li><strong>class :</strong> Utilisable sur plusieurs éléments (ex: boutons rouges).
+                                </li>
+                                <li><strong>id :</strong> Unique dans la page (ex: logo principal).</li>
+                            </ul>
+                        </div>
+                        <div class="code-block text-xs">
+                            &lt;<span class="tag">p</span> <span class="attr">class</span>=<span
+                                class="val">"texte-rouge"</span>&gt;<br>
+                            &nbsp;&nbsp;<span class="txt">Ce texte sera rouge.</span><br>
+                            &lt;/<span class="tag">p</span>&gt;<br><br>
+                            &lt;<span class="tag">nav</span> <span class="attr">id</span>=<span
+                                class="val">"menu-principal"</span>&gt;<br>
+                            &lt;/<span class="tag">nav</span>&gt;
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide theme-tp" id="slide_39">
+                <h2 class="slide-title">TP 6 : Préparation au Style</h2>
+                <div class="content-area">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <div
+                                class="bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full text-xs font-bold inline-block mb-4">
+                                Travaux Pratiques</div>
+                            <p class="font-bold mb-3">Objectif : Étiqueter vos balises pour le CSS.</p>
+                            <ul class="custom-list text-sm">
+                                <li>Reprenez le code de votre galerie web.</li>
+                                <li>Ajoutez la <code>class="photo"</code> à toutes vos balises images.</li>
+                                <li>Ajoutez l'<code>id="titre-galerie"</code> au h1 principal.</li>
+                                <li><em>Vous êtes prêts pour le cours de CSS !</em></li>
+                            </ul>
+                        </div>
+                        <div
+                            class="bg-white/10 p-6 rounded-xl border border-white/20 text-center flex flex-col justify-center items-center">
+                            <i class="fa-solid fa-tags text-6xl text-emerald-400 mb-4 opacity-75"></i>
+                            <p class="text-sm font-mono text-emerald-200">class="..." id="..."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide theme-dark" id="slide_40">
+                <div class="h-full flex flex-col justify-center items-center text-center">
+                    <h1 class="text-5xl font-heading font-bold text-orange-500 uppercase mb-6">Félicitations !</h1>
+                    <p class="text-slate-300 max-w-2xl text-lg mb-8">Vous maîtrisez désormais les bases fondamentales du
+                        HTML. Le Web vous appartient.</p>
+                    <div class="grid grid-cols-2 gap-4 text-left w-full max-w-xl">
+                        <div class="bg-slate-800 p-4 rounded-lg border border-slate-700">
+                            <h3 class="font-bold text-white mb-2"><i class="fa-solid fa-check text-green-500 mr-2"></i>
+                                Validez votre code</h3>
+                            <p class="text-xs text-slate-400">Passez vos pages sur le validateur W3C (validator.w3.org)
+                                pour vérifier vos balises.</p>
+                        </div>
+                        <div class="bg-slate-800 p-4 rounded-lg border border-slate-700">
+                            <h3 class="font-bold text-white mb-2"><i class="fa-solid fa-book text-blue-500 mr-2"></i>
+                                MDN Web Docs</h3>
+                            <p class="text-xs text-slate-400">La bible absolue des développeurs web pour toute question
+                                technique.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="presentation-controls">
+            <button class="menu-toggle" id="menuToggle" title="Ouvrir le Sommaire">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <span class="slide-counter font-mono" id="slideCounter">1 / 40</span>
+            <div class="nav-buttons">
+                <button class="nav-btn" id="prevBtn" title="Précédent">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button class="nav-btn" id="nextBtn" title="Suivant">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
